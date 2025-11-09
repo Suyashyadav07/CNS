@@ -1,6 +1,7 @@
 public class RailFenceCipher {
 
-    public static String encrypt(String text, int key) {
+    public static String encrypt(String text, int key) 
+    {
         StringBuilder[] rails = new StringBuilder[key];
         for (int i = 0; i < key; i++) {
             rails[i] = new StringBuilder();
@@ -9,7 +10,8 @@ public class RailFenceCipher {
         int dir = 1; // direction: 1 = down, -1 = up
         int row = 0;
 
-        for (char c : text.toCharArray()) {
+        for (char c : text.toCharArray()) 
+        {
             rails[row].append(c);
             row += dir;
             if (row == key - 1) dir = -1;
@@ -24,13 +26,15 @@ public class RailFenceCipher {
         return result.toString();
     }
 
-    public static String decrypt(String cipher, int key) {
+    public static String decrypt(String cipher, int key) 
+    {
         int n = cipher.length();
         int[] railLengths = new int[key];
 
         // Step 1: Count how many characters go in each rail
         int row = 0, dir = 1;
-        for (int i = 0; i < n; i++) {
+        for (int i = 0; i < n; i++) 
+        {
             railLengths[row]++;
             row += dir;
             if (row == key - 1) dir = -1;
@@ -51,7 +55,8 @@ public class RailFenceCipher {
         row = 0;
         dir = 1;
 
-        for (int i = 0; i < n; i++) {
+        for (int i = 0; i < n; i++) 
+        {
             result[i] = rails[row].charAt(railIndices[row]++);
             row += dir;
             if (row == key - 1) dir = -1;
